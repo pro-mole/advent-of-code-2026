@@ -51,3 +51,7 @@ for barcode in codes:
     instructions += min_instruction_length(barcode)
 
 print(f"PART 1 - Solution: {instructions}")
+
+# PART 2
+barcode = "".join(codes)
+print(f"PART 2 - Solution: {min_instruction_length(barcode)}")
