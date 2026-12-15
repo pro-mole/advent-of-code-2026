@@ -49,3 +49,24 @@ for i in range(len(buttons) ** N):
         print(f"[{op_seq}] => {number}")
 
 print(f"PART 1 - Solution: {sum(results)}")
+
+# PART 2
+MAX_SIZE = 4
+
+# Remove the NOP operator, otherwise we'll end up generating ad infinitum
+results = set()
+
+# NOTE: recursing in depth gets us a stack overflow; let's do it iteratively in breadth
+queue = set()
+op_buttons = buttons[1:]
+for button in op_buttons:
+    queue.add(("0", button))
+while len(queue):
+    input, op = queue.pop()
+    result = perform(input, op)
+    if len(result) <= MAX_SIZE and not result in results:
+        results.add(result)
+        for button in op_buttons:
+            queue.add((result, button))
+
+print(f"PART 2 - Solution: {sum([int(R) for R in results])}")
